@@ -12,45 +12,50 @@
 @font-face{font-family:"Gyst";src:url("https://bnjc.co.uk/wp-content/themes/bnjc/assets/fonts/Gyst-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
 :root{--ink:#191B6F;--argaman:#811D5C;--cream:#FFF8F1;--muted:#4A4C75;--line:rgba(25,27,111,.2);color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.5 Heebo,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 18px/1.55 Heebo,"Helvetica Neue",Arial,sans-serif}
 h1,h2{font-family:Gyst,Georgia,serif;font-weight:700;line-height:1.1;margin:0}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
-header.top{padding:32px 0 8px}
+header.top{padding:32px 0 4px}
 header.top .brand{font-weight:800;letter-spacing:.06em;font-size:13px;text-transform:uppercase;color:var(--argaman)}
-header.top h1{font-size:clamp(34px,6vw,48px);margin-top:6px}
-header.top p{margin:8px 0 0;font-size:17px;max-width:38em}
+header.top h1{font-size:clamp(36px,7vw,52px);margin-top:6px}
+header.top p{margin:8px 0 0;font-size:20px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.step{padding:28px 0;border-bottom:1px solid var(--line)}
-.step>header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.step .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--cream);font-weight:800;flex:none}
-.step h2{font-size:26px}
-.make{display:grid;gap:20px}
+.step{padding:30px 0;border-bottom:1px solid var(--line)}
+.step>header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.step .n{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--cream);font-weight:800;font-size:22px;flex:none}
+.step h2{font-size:clamp(26px,5vw,32px)}
+.make{display:grid;gap:22px}
 @media (min-width:760px){.make{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}}
-form{display:grid;gap:14px}
+form{display:grid;gap:16px}
 label{display:grid;gap:6px;font-weight:700}
-label small{font-weight:400;color:var(--muted)}
-input{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:400 16px/1.4 Heebo,Arial,sans-serif}
-.views{display:flex;flex-wrap:wrap;gap:8px}
-.views button,.tabs button{min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:700 14px/1.2 Heebo,Arial,sans-serif;cursor:pointer}
-.views button[aria-pressed="true"],.tabs button[aria-selected="true"]{background:var(--ink);color:var(--cream)}
+label small{font-weight:400;color:var(--muted);font-size:15px}
+input{width:100%;min-height:54px;padding:12px 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:400 18px/1.4 Heebo,Arial,sans-serif}
+.look{font-weight:700;margin:0 0 8px}
 .mail{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
-.mail .bar{padding:8px 14px;font-size:13px;font-weight:700;background:#F2F2F5;color:#444;border-bottom:1px solid var(--line)}
-.mail .body{padding:16px;overflow-x:auto}
+.mail .body{padding:18px;overflow-x:auto}
 .mail .hi{font:14px/1.5 Arial,Helvetica,sans-serif;color:#222;margin-bottom:12px}
-.mail.dark{background:#1F1F1F}.mail.dark .bar{background:#2B2B2B;color:#ddd}.mail.dark .hi{color:#ddd}
-.pnote,.tip,.copyhelp{color:var(--muted);font-size:15px;margin:10px 0 0}
-.copyhelp{margin:0 0 14px;color:var(--ink);font-size:16px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--cream);font:700 16px/1.2 Heebo,Arial,sans-serif;cursor:pointer}
+.say{margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--cream);font:700 19px/1.2 Heebo,Arial,sans-serif;cursor:pointer}
+.btn.big{min-height:64px;padding:14px 36px;font-size:21px}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.status{min-height:1.5em;font-weight:700;color:var(--argaman);margin:12px 0 0}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.guide ol{margin:0;padding-left:1.4em;display:grid;gap:10px;font-size:17px}
-kbd{font:700 14px/1 Heebo,Arial,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:2px 6px;background:#fff}
-.notes{padding:24px 0 8px;display:grid;gap:12px;color:var(--muted);font-size:15px}
+.status{min-height:1.6em;font-weight:700;color:var(--argaman);margin:12px 0 0}
+.status.ok{color:#1d6b2a}
+.which{font-weight:700;margin:0 0 12px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-bottom:20px}
+.tabs button{min-height:56px;padding:10px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:700 16px/1.25 Heebo,Arial,sans-serif;cursor:pointer;text-align:left}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--cream)}
+.guide ol{margin:0;padding-left:1.5em;display:grid;gap:12px;font-size:19px}
+.guide ol li::marker{font-weight:800}
+.guide .inline{margin-top:6px}
+kbd{font:700 15px/1 Heebo,Arial,sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:3px 7px;background:#fff}
+.tip{color:var(--muted);font-size:16px;margin:16px 0 0}
+.watch{margin-top:18px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.watch summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:52px}
+.watch img{display:block;width:100%;height:auto;border-top:1px solid var(--line)}
+.notes{padding:24px 0 8px;display:grid;gap:12px;color:var(--muted);font-size:16px}
 .notes p{margin:0;max-width:44em}
-footer{padding:24px 0 40px;font-size:15px}
+footer{padding:24px 0 40px;font-size:16px}
 footer a{color:var(--ink);font-weight:700}
 </style>
 </head>
@@ -58,112 +63,116 @@ footer a{color:var(--ink);font-weight:700}
 <header class="top wrap">
   <div class="brand">BNJC staff</div>
   <h1>Your email signature</h1>
-  <p>Type your name and job title, copy your signature, and put it in Outlook. It takes about two minutes.</p>
+  <p>Three easy steps. It takes two minutes.</p>
 </header>
 <main class="wrap">
   <section class="step" aria-labelledby="s1">
-    <header><span class="n" aria-hidden="true">1</span><h2 id="s1">Type your details</h2></header>
+    <header><span class="n" aria-hidden="true">1</span><h2 id="s1">Type your name and job</h2></header>
     <div class="make">
       <form id="f" autocomplete="on" onsubmit="return false">
         <label>Your name
-          <input id="name" type="text" autocomplete="name" placeholder="Yosef Silver">
+          <input id="name" type="text" autocomplete="name" placeholder="For example: Sam Levy">
         </label>
         <label>Your job title
-          <input id="title" type="text" autocomplete="organization-title" placeholder="Head of Marketing">
-          <small>Just the title. "BNJC" is already in the signature.</small>
+          <input id="title" type="text" autocomplete="organization-title" placeholder="For example: Events Coordinator">
+          <small>Just your job. BNJC is added for you.</small>
         </label>
       </form>
       <div>
-        <div class="views" role="group" aria-label="Preview">
-          <button type="button" data-v="light" aria-pressed="true">Outlook</button>
-          <button type="button" data-v="dark" aria-pressed="false">Outlook in dark mode</button>
-        </div>
-        <div class="mail" id="mail" style="margin-top:10px">
-          <div class="bar" id="bar">Outlook</div>
+        <p class="look">This is how it will look:</p>
+        <div class="mail" id="mail">
           <div class="body"><div class="hi">Hi Aaron,<br><br>Thanks, see you at the Hub on Thursday.<br><br>Best,</div><div id="pv"></div></div>
         </div>
-        <p class="pnote">In dark mode Outlook changes the colours itself. This shows roughly how it will look.</p>
       </div>
     </div>
   </section>
 
   <section class="step" aria-labelledby="s2">
     <header><span class="n" aria-hidden="true">2</span><h2 id="s2">Copy it</h2></header>
-    <p class="copyhelp">On a computer, use <b>Copy signature</b>. On your phone, open this page on the phone and use <b>Copy phone version</b>, because the Outlook phone app only takes plain words.</p>
-    <div class="btns">
-      <button class="btn" type="button" id="copy" disabled>Copy signature</button>
-      <button class="btn ghost" type="button" id="copyphone" disabled>Copy phone version</button>
-    </div>
-    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <p class="say">Press the big button.</p>
+    <button class="btn big" type="button" id="copy" disabled>Copy my signature</button>
+    <p class="status" id="status" role="status" aria-live="polite">Type your name and job title first.</p>
   </section>
 
   <section class="step" aria-labelledby="s3">
-    <header><span class="n" aria-hidden="true">3</span><h2 id="s3">Put it in Outlook</h2></header>
+    <header><span class="n" aria-hidden="true">3</span><h2 id="s3">Paste it into Outlook</h2></header>
+    <p class="which">Which Outlook do you use? Press one.</p>
     <div class="tabs" role="tablist" aria-label="Which Outlook">
-      <button type="button" role="tab" id="t-web" aria-controls="g-web" aria-selected="true">Outlook on the web or new Outlook for Windows</button>
-      <button type="button" role="tab" id="t-mac" aria-controls="g-mac" aria-selected="false" tabindex="-1">Outlook for Mac</button>
-      <button type="button" role="tab" id="t-win" aria-controls="g-win" aria-selected="false" tabindex="-1">Classic Outlook for Windows</button>
-      <button type="button" role="tab" id="t-phone" aria-controls="g-phone" aria-selected="false" tabindex="-1">Outlook phone app</button>
+      <button type="button" role="tab" id="t-web" aria-controls="g-web" aria-selected="true">Outlook in a web browser</button>
+      <button type="button" role="tab" id="t-mac" aria-controls="g-mac" aria-selected="false" tabindex="-1">Outlook app on a Mac</button>
+      <button type="button" role="tab" id="t-win" aria-controls="g-win" aria-selected="false" tabindex="-1">Outlook app on Windows</button>
+      <button type="button" role="tab" id="t-phone" aria-controls="g-phone" aria-selected="false" tabindex="-1">Outlook on my phone</button>
     </div>
+
     <div class="guide" id="g-web" role="tabpanel" aria-labelledby="t-web">
       <ol>
-        <li><span>Do steps 1 and 2 above, so your signature is copied.</span></li>
-        <li><span>Open Outlook. Click the <b>gear</b> at the top right. That is Settings. If you cannot see it, click the <b>three dots</b> at the top right, then <b>Settings</b>.</span></li>
-        <li><span>Click <b>Account</b>, then <b>Signatures</b>.</span></li>
-        <li><span>Click <b>Add signature</b>. Type <b>BNJC</b> as its name.</span></li>
-        <li><span>Click inside the big empty box. Press <kbd>Ctrl</kbd> and <kbd>V</kbd> together to paste. On a Mac, press <kbd>Cmd</kbd> and <kbd>V</kbd>.</span></li>
-        <li><span>Tick <b>Set default for new messages</b> and <b>Set default for replies and forwards</b>.</span></li>
-        <li><span>Click <b>Save</b>. Start a new email to see it.</span></li>
+        <li>Open Outlook in your web browser.</li>
+        <li>Click the three dots <b>...</b> at the top right. Then click <b>Settings</b>. (See a gear instead? Click the gear.)</li>
+        <li>Click <b>Account</b>.</li>
+        <li>Click <b>Signatures</b>.</li>
+        <li>Click <b>Add signature</b>.</li>
+        <li>In the small box at the top, type <b>BNJC</b>.</li>
+        <li>Click in the big box under it. Press <kbd>Ctrl</kbd> and <kbd>V</kbd> together. On a Mac, press <kbd>Cmd</kbd> and <kbd>V</kbd>.</li>
+        <li>Tick the two boxes at the bottom: <b>Set default for new messages</b> and <b>Set default for replies and forwards</b>.</li>
+        <li>Click <b>Save</b>. All done.</li>
       </ol>
-      <p class="tip">Already have a signature? You can keep it. The two ticks make BNJC the one Outlook adds.</p>
-      <p class="tip">Also use Outlook on a laptop? Open its Signatures settings too and pick BNJC as the default there. Each computer keeps its own choice.</p>
+      <p class="tip">New Outlook on Windows looks like this too. Use these steps for it.</p>
+      <details class="watch" data-gif="walkthrough-web.gif" hidden><summary>Watch how it is done</summary></details>
     </div>
+
     <div class="guide" id="g-mac" role="tabpanel" aria-labelledby="t-mac" hidden>
       <ol>
-        <li><span>Do steps 1 and 2 above, so your signature is copied.</span></li>
-        <li><span>Open Outlook. In the menu bar at the very top of the screen, click <b>Outlook</b>, then <b>Settings</b>.</span></li>
-        <li><span>Click <b>Signatures</b>.</span></li>
-        <li><span>Click the <b>+</b> button. Type <b>BNJC</b> as the name.</span></li>
-        <li><span>Click inside the big box, delete anything in it, and press <kbd>Cmd</kbd> and <kbd>V</kbd> together to paste.</span></li>
-        <li><span>Under <b>Choose default signature</b>, pick <b>BNJC</b> for <b>New messages</b> and for <b>Replies/forwards</b>.</span></li>
-        <li><span>Close the window. It saves by itself.</span></li>
+        <li>Open the Outlook app.</li>
+        <li>Look at the very top of your screen. Click the word <b>Outlook</b>. Then click <b>Settings</b>.</li>
+        <li>Click <b>Signatures</b>.</li>
+        <li>Click the <b>+</b> button. Type <b>BNJC</b>.</li>
+        <li>Click in the big box. Press <kbd>Cmd</kbd> and <kbd>V</kbd> together.</li>
+        <li>Under <b>Set default signatures</b>, pick <b>BNJC</b> in both boxes.</li>
+        <li>Close the window. All done.</li>
       </ol>
+      <details class="watch" data-gif="walkthrough-mac.gif" hidden><summary>Watch how it is done</summary></details>
     </div>
+
     <div class="guide" id="g-win" role="tabpanel" aria-labelledby="t-win" hidden>
       <ol>
-        <li><span>Do steps 1 and 2 above, so your signature is copied.</span></li>
-        <li><span>Open Outlook. Click <b>File</b> at the top left, then <b>Options</b>.</span></li>
-        <li><span>Click <b>Mail</b>, then the <b>Signatures</b> button.</span></li>
-        <li><span>Click <b>New</b>. Type <b>BNJC</b> and click <b>OK</b>.</span></li>
-        <li><span>Click inside the <b>Edit signature</b> box. Press <kbd>Ctrl</kbd> and <kbd>V</kbd> together to paste.</span></li>
-        <li><span>On the right, pick <b>BNJC</b> for <b>New messages</b> and for <b>Replies/forwards</b>.</span></li>
-        <li><span>Click <b>OK</b>, then <b>OK</b> again.</span></li>
+        <li>Open the Outlook app.</li>
+        <li>Click <b>File</b> at the top left. Then click <b>Options</b>.</li>
+        <li>Click <b>Mail</b>. Then click the <b>Signatures</b> button.</li>
+        <li>Click <b>New</b>. Type <b>BNJC</b>. Click <b>OK</b>.</li>
+        <li>Click in the big box. Press <kbd>Ctrl</kbd> and <kbd>V</kbd> together.</li>
+        <li>On the right, pick <b>BNJC</b> for <b>New messages</b> and for <b>Replies/forwards</b>.</li>
+        <li>Click <b>OK</b>. Then click <b>OK</b> again. All done.</li>
       </ol>
+      <p class="tip">No File button at the top left? You have new Outlook. Use the web browser steps.</p>
     </div>
+
     <div class="guide" id="g-phone" role="tabpanel" aria-labelledby="t-phone" hidden>
       <ol>
-        <li><span>Open this page on your phone. Type your name and job title, then tap <b>Copy phone version</b>.</span></li>
-        <li><span>Open the <b>Outlook</b> app. Tap your <b>picture or initials</b> at the top left.</span></li>
-        <li><span>Tap the <b>gear</b> to open Settings.</span></li>
-        <li><span>Tap <b>Signature</b>.</span></li>
-        <li><span>Delete what is there, such as "Get Outlook for iOS".</span></li>
-        <li><span>Press and hold in the box, then tap <b>Paste</b>.</span></li>
-        <li><span>Tap the <b>back arrow</b> or <b>Done</b>. It saves by itself.</span></li>
+        <li>Open this page on your phone.</li>
+        <li>Type your name and job title in step 1.</li>
+        <li>Press this button:
+          <div class="inline"><button class="btn ghost" type="button" id="copyphone" disabled>Copy phone version</button></div>
+          <p class="status" id="status2" role="status" aria-live="polite"></p>
+        </li>
+        <li>Open the <b>Outlook</b> app. Tap your <b>picture</b> at the top left.</li>
+        <li>Tap the <b>gear</b>.</li>
+        <li>Tap <b>Signature</b>.</li>
+        <li>Delete what is there. Press and hold in the box. Tap <b>Paste</b>. All done.</li>
       </ol>
-      <p class="tip">The phone version is plain words with no colours or links. That is all the Outlook phone app allows.</p>
+      <p class="tip">The phone version is plain words. The Outlook app cannot show colours or links.</p>
     </div>
   </section>
 
   <section class="notes" aria-label="Good to know">
-    <p><b>Why Arial?</b> Outlook cannot load our own fonts, Gyst and Heebo. It only shows fonts already on the reader's computer, so the signature uses Arial, which every computer has.</p>
-    <p><b>Your links count.</b> Each link in your signature carries a small label with your name, so we can see which pages people visit from staff emails. It says nothing about the person who clicks.</p>
+    <p><b>Use Outlook in two places?</b> For example on the web and on your laptop. Do step 3 in both places, so both use BNJC.</p>
+    <p><b>Why Arial?</b> Outlook can only show fonts that every computer has, so the signature uses Arial.</p>
+    <p><b>Why do the links have your name in them?</b> So the marketing team can see which pages people visit from staff emails. It says nothing about the person who clicks.</p>
   </section>
 </main>
 <footer class="wrap">BNJC. Everyone&#x2019;s Welcome. <a href="https://bnjc.co.uk/">bnjc.co.uk</a></footer>
 <script>
 // The signature: table-based HTML with inline styles and web-safe fonts only (Outlook cannot load web fonts). No pictures, so nothing is blocked.
 const C={ink:"#191B6F",blue:"#3D40A0",grey:"#4A5560",berry:"#811D5C"};
-const DK={ink:"#C9CBFF",blue:"#A9ACFF",grey:"#C3CAD2",berry:"#F0A8D4"};
 const F="Arial,Helvetica,sans-serif";
 // Same names as the website's short links: place "Email signature" = utm_source signature, utm_medium email (bnjc-core ShortLinksData::PLACES).
 const TAGS="utm_source=signature&utm_medium=email&utm_campaign=staff-signature";
@@ -174,8 +183,8 @@ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"
 const slug=s=>String(s).normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60);
 const tidy=s=>String(s||"").replace(/\s+/g," ").trim();
 
-function sig(name,title,dark){
-  const c=dark?DK:C, who=slug(name)||"staff";
+function sig(name,title){
+  const c=C, who=slug(name)||"staff";
   const U=p=>`https://bnjc.co.uk/${p}?${TAGS}&utm_content=${who}`;
   const a=(href,txt,col)=>`<a href="${href}" style="color:${col};text-decoration:none;">${txt}</a>`;
   const td=(style,inner)=>`<tr><td style="font-family:${F};${style}">${inner}</td></tr>`;
@@ -193,15 +202,16 @@ function plainForRich(name,title){
   return `${name}\n${title}\nBNJC. Everyone’s Welcome.\n`+LINKS.map(([e,t,p])=>`${t}: https://bnjc.co.uk/${p}?${TAGS}&utm_content=${who}`).join("\n");
 }
 
-let dark=false;
+function setStatus(id,msg,ok){ const el=$(id); el.textContent=msg; el.classList.toggle("ok",!!ok); }
 function draw(){
   const n=tidy($("name").value), t=tidy($("title").value);
-  $("pv").innerHTML=sig(n||"Your Name",t||"Your job title",dark);
+  $("pv").innerHTML=sig(n||"Your Name",t||"Your job title");
   const ready=!!(n&&t);
   $("copy").disabled=!ready; $("copyphone").disabled=!ready;
+  if(!ready) setStatus("status","Type your name and job title first.",false);
+  else if($("status").dataset.copied!=="1") setStatus("status","",false);
   try{localStorage.setItem("bnjc-sig",JSON.stringify({n:$("name").value,t:$("title").value}));}catch(e){}
 }
-function say(msg){ $("status").textContent=msg; clearTimeout(say.t); say.t=setTimeout(()=>{$("status").textContent="";},6000); }
 
 async function copyRich(html,text){
   try{
@@ -228,20 +238,16 @@ async function copyPlain(text){
 
 $("copy").addEventListener("click",async()=>{
   const n=tidy($("name").value), t=tidy($("title").value);
-  const ok=await copyRich(sig(n,t,false),plainForRich(n,t));
-  say(ok?"Copied. Now follow step 3 to paste it into Outlook.":"Could not copy. Select the signature in the preview with your mouse, copy it, and paste that instead.");
+  const ok=await copyRich(sig(n,t),plainForRich(n,t));
+  $("status").dataset.copied=ok?"1":"";
+  setStatus("status",ok?"Copied. Now do step 3.":"That did not copy. Try again, or select the signature above with your mouse and copy it.",ok);
 });
 $("copyphone").addEventListener("click",async()=>{
   const n=tidy($("name").value), t=tidy($("title").value);
   const ok=await copyPlain(plain(n,t));
-  say(ok?"Phone version copied. Now follow the Outlook phone app steps.":"Could not copy. Try again, or type it into the app by hand.");
+  setStatus("status2",ok?"Copied. Now do the next step.":"That did not copy. Try again.",ok);
 });
-["name","title"].forEach(id=>$(id).addEventListener("input",draw));
-document.querySelectorAll(".views button").forEach(b=>b.addEventListener("click",()=>{
-  dark=b.dataset.v==="dark";
-  document.querySelectorAll(".views button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  $("mail").classList.toggle("dark",dark); $("bar").textContent=dark?"Outlook in dark mode":"Outlook"; draw();
-}));
+["name","title"].forEach(id=>$(id).addEventListener("input",()=>{$("status").dataset.copied="";draw();}));
 // Tabs: click or arrow keys.
 const tabs=[...document.querySelectorAll('[role="tab"]')];
 function pick(tab){
@@ -254,9 +260,14 @@ tabs.forEach((t,i)=>{
     const nx=tabs[(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length]; pick(nx); nx.focus(); e.preventDefault();
   });
 });
-// Start on the right guide for this device.
-const ua=navigator.userAgent;
-if(/iPhone|iPad|Android/i.test(ua)) pick($("t-phone"));
+// "Watch how" clips show only when the clip file is there.
+document.querySelectorAll(".watch").forEach(d=>{
+  const src=d.dataset.gif;
+  fetch(src,{method:"HEAD"}).then(r=>{ if(r.ok) d.hidden=false; }).catch(()=>{});
+  d.addEventListener("toggle",()=>{ if(d.open&&!d.querySelector("img")){ const im=document.createElement("img"); im.src=src; im.alt="A short clip of every step, with each click circled"; d.appendChild(im);} });
+});
+// On a phone, start on the phone steps.
+if(/iPhone|iPad|Android/i.test(navigator.userAgent)) pick($("t-phone"));
 try{const s=JSON.parse(localStorage.getItem("bnjc-sig")||"null"); if(s){$("name").value=s.n||"";$("title").value=s.t||"";}}catch(e){}
 draw();
 </script>
