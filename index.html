@@ -50,9 +50,9 @@ input{width:100%;min-height:54px;padding:12px 14px;border:2px solid var(--ink);b
 .guide .inline{margin-top:6px}
 kbd{font:700 15px/1 Heebo,Arial,sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:3px 7px;background:#fff}
 .tip{color:var(--muted);font-size:16px;margin:16px 0 0}
-.watch{margin-top:18px;border:2px solid var(--line);border-radius:12px;background:#fff}
-.watch summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:52px}
-.watch img{display:block;width:100%;height:auto;border-top:1px solid var(--line)}
+.watch{margin:24px 0 0}
+.watch figcaption{font-weight:700;margin:0 0 10px}
+.watch img{display:block;width:100%;height:auto;aspect-ratio:800/562;border:2px solid var(--line);border-radius:12px;background:#fff}
 .notes{padding:24px 0 8px;display:grid;gap:12px;color:var(--muted);font-size:16px}
 .notes p{margin:0;max-width:44em}
 footer{padding:24px 0 40px;font-size:16px}
@@ -117,7 +117,7 @@ footer a{color:var(--ink);font-weight:700}
         <li>Click <b>Save</b>. All done.</li>
       </ol>
       <p class="tip">New Outlook on Windows looks like this too. Use these steps for it.</p>
-      <details class="watch" data-gif="walkthrough-web.gif" hidden><summary>Watch how it is done</summary></details>
+      <figure class="watch"><figcaption>Watch how it is done:</figcaption><img src="walkthrough-web.gif" width="800" height="562" loading="lazy" alt="A short film of every step in Outlook in a web browser, with each click circled"></figure>
     </div>
 
     <div class="guide" id="g-mac" role="tabpanel" aria-labelledby="t-mac" hidden>
@@ -130,7 +130,7 @@ footer a{color:var(--ink);font-weight:700}
         <li>Under <b>Set default signatures</b>, pick <b>BNJC</b> in both boxes.</li>
         <li>Close the window. All done.</li>
       </ol>
-      <details class="watch" data-gif="walkthrough-mac.gif" hidden><summary>Watch how it is done</summary></details>
+      <figure class="watch"><figcaption>Watch how it is done:</figcaption><img src="walkthrough-mac.gif" width="800" height="562" loading="lazy" alt="A short film of every step in the Outlook app on a Mac, with each click circled"></figure>
     </div>
 
     <div class="guide" id="g-win" role="tabpanel" aria-labelledby="t-win" hidden>
@@ -260,12 +260,8 @@ tabs.forEach((t,i)=>{
     const nx=tabs[(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length]; pick(nx); nx.focus(); e.preventDefault();
   });
 });
-// "Watch how" clips show only when the clip file is there.
-document.querySelectorAll(".watch").forEach(d=>{
-  const src=d.dataset.gif;
-  fetch(src,{method:"HEAD"}).then(r=>{ if(r.ok) d.hidden=false; }).catch(()=>{});
-  d.addEventListener("toggle",()=>{ if(d.open&&!d.querySelector("img")){ const im=document.createElement("img"); im.src=src; im.alt="A short clip of every step, with each click circled"; d.appendChild(im);} });
-});
+// If a film cannot load, hide its box rather than show a broken picture.
+document.querySelectorAll(".watch img").forEach(im=>im.addEventListener("error",()=>{im.closest(".watch").hidden=true;}));
 // On a phone, start on the phone steps.
 if(/iPhone|iPad|Android/i.test(navigator.userAgent)) pick($("t-phone"));
 try{const s=JSON.parse(localStorage.getItem("bnjc-sig")||"null"); if(s){$("name").value=s.n||"";$("title").value=s.t||"";}}catch(e){}
