@@ -29,6 +29,9 @@ header.top p{margin:8px 0 0;font-size:20px}
 form{display:grid;gap:16px}
 label{display:grid;gap:6px;font-weight:700}
 label small{font-weight:400;color:var(--muted);font-size:15px}
+[hidden]{display:none!important}
+.tick{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.tick input{width:26px;height:26px;min-height:0;margin:0;accent-color:var(--ink);flex:none}
 input{width:100%;min-height:54px;padding:12px 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:400 18px/1.4 Heebo,Arial,sans-serif}
 .look{font-weight:700;margin:0 0 8px}
 .mail{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
@@ -78,6 +81,11 @@ footer a{color:var(--ink);font-weight:700}
         <label>Your job title
           <input id="title" type="text" autocomplete="organization-title" placeholder="For example: Events Coordinator">
           <small>Just your job. BNJC is added for you.</small>
+        </label>
+        <label class="tick"><input id="showphone" type="checkbox"> Add a phone number</label>
+        <label id="phonebox" hidden>Phone number
+          <input id="phone" type="tel" autocomplete="tel">
+          <small>This is the main BNJC line. You can change it to your own number.</small>
         </label>
       </form>
       <div>
@@ -191,14 +199,17 @@ const C={ink:"#191B6F",blue:"#3D40A0",grey:"#4A5560",berry:"#811D5C"};
 const F="Arial,Helvetica,sans-serif";
 // Same names as the website's short links: place "Email signature" = utm_source signature, utm_medium email (bnjc-core ShortLinksData::PLACES).
 const TAGS="utm_source=signature&utm_medium=email&utm_campaign=staff-signature";
+const MAIN_PHONE="01273 750333";
 const LINKS=[["🎟️","What’s On","whats-on/"],["😴","Stay","stay/"],["🥘","Eat","yofi/"],["👶","Grow","shoresh/"],["💪","Move","gym/"]];
 const SOCIAL=[["Instagram","https://www.instagram.com/bnjcbrighton/"],["Facebook","https://www.facebook.com/BNJCBrighton/"],["LinkedIn","https://www.linkedin.com/company/bnjcbrighton"]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const slug=s=>String(s).normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60);
 const tidy=s=>String(s||"").replace(/\s+/g," ").trim();
+// Phone links: UK numbers starting 0 become +44.
+const tel=p=>{let d=String(p).replace(/[^\d+]/g,""); if(d.startsWith("00")) d="+"+d.slice(2); else if(d.startsWith("0")) d="+44"+d.slice(1); return "tel:"+d;};
 
-function sig(name,title){
+function sig(name,title,phone){
   const c=C, who=slug(name)||"staff";
   const U=p=>`https://bnjc.co.uk/${p}?${TAGS}&utm_content=${who}`;
   const a=(href,txt,col)=>`<a href="${href}" style="color:${col};text-decoration:none;">${txt}</a>`;
@@ -206,26 +217,29 @@ function sig(name,title){
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">`
    + td(`font-size:19px;font-weight:bold;color:${c.ink};line-height:24px;padding:0;`,esc(name))
    + td(`font-size:13px;font-weight:bold;color:${c.blue};line-height:18px;padding:2px 0 0;`,esc(title))
-   + td(`font-size:13px;color:${c.berry};line-height:18px;padding:0 0 10px;`,`<b style="color:${c.ink};">BNJC.</b> Everyone’s Welcome.`)
+   + td(`font-size:13px;color:${c.berry};line-height:18px;padding:0 0 ${phone?"2px":"10px"};`,`<b style="color:${c.ink};">BNJC.</b> Everyone’s Welcome.`)
+   + (phone?td(`font-size:13px;color:${c.ink};line-height:18px;padding:0 0 10px;`,`📞&nbsp;${a(tel(phone),esc(phone),c.ink)}`):"")
    + td(`font-size:13px;line-height:20px;padding:0 0 4px;`,LINKS.map(([e,t,p])=>`${e}&nbsp;${a(U(p),t,c.blue)}`).join(" &nbsp;"))
    + td(`font-size:12px;color:${c.grey};line-height:18px;padding:0;`,SOCIAL.map(([t,h])=>a(h,t,c.grey)).join(" &nbsp;·&nbsp; "))
    + `</table>`;
 }
-function plain(name,title){ return `${name}\n${title}\nBNJC. Everyone’s Welcome.\nbnjc.co.uk`; }
-function plainForRich(name,title){
+function plain(name,title,phone){ return `${name}\n${title}\nBNJC. Everyone’s Welcome.\n${phone?phone+"\n":""}bnjc.co.uk`; }
+function plainForRich(name,title,phone){
   const who=slug(name)||"staff";
-  return `${name}\n${title}\nBNJC. Everyone’s Welcome.\n`+LINKS.map(([e,t,p])=>`${t}: https://bnjc.co.uk/${p}?${TAGS}&utm_content=${who}`).join("\n");
+  return `${name}\n${title}\nBNJC. Everyone’s Welcome.\n${phone?phone+"\n":""}`+LINKS.map(([e,t,p])=>`${t}: https://bnjc.co.uk/${p}?${TAGS}&utm_content=${who}`).join("\n");
 }
 
 function setStatus(id,msg,ok){ const el=$(id); el.textContent=msg; el.classList.toggle("ok",!!ok); }
+function phoneNow(){ return $("showphone").checked?(tidy($("phone").value)||MAIN_PHONE):""; }
 function draw(){
   const n=tidy($("name").value), t=tidy($("title").value);
-  $("pv").innerHTML=sig(n||"Your Name",t||"Your job title");
+  $("phonebox").hidden=!$("showphone").checked;
+  $("pv").innerHTML=sig(n||"Your Name",t||"Your job title",phoneNow());
   const ready=!!(n&&t);
   $("copy").disabled=!ready; $("copyphone").disabled=!ready;
   if(!ready) setStatus("status","Type your name and job title first.",false);
   else if($("status").dataset.copied!=="1") setStatus("status","",false);
-  try{localStorage.setItem("bnjc-sig",JSON.stringify({n:$("name").value,t:$("title").value}));}catch(e){}
+  try{localStorage.setItem("bnjc-sig",JSON.stringify({n:$("name").value,t:$("title").value,sp:$("showphone").checked,p:$("phone").value}));}catch(e){}
 }
 
 async function copyRich(html,text){
@@ -253,16 +267,17 @@ async function copyPlain(text){
 
 $("copy").addEventListener("click",async()=>{
   const n=tidy($("name").value), t=tidy($("title").value);
-  const ok=await copyRich(sig(n,t),plainForRich(n,t));
+  const ok=await copyRich(sig(n,t,phoneNow()),plainForRich(n,t,phoneNow()));
   $("status").dataset.copied=ok?"1":"";
   setStatus("status",ok?"Copied. Now do step 3.":"That did not copy. Try again, or select the signature above with your mouse and copy it.",ok);
 });
 $("copyphone").addEventListener("click",async()=>{
   const n=tidy($("name").value), t=tidy($("title").value);
-  const ok=await copyPlain(plain(n,t));
+  const ok=await copyPlain(plain(n,t,phoneNow()));
   setStatus("status2",ok?"Copied. Now do the next step.":"That did not copy. Try again.",ok);
 });
-["name","title"].forEach(id=>$(id).addEventListener("input",()=>{$("status").dataset.copied="";draw();}));
+["name","title","phone"].forEach(id=>$(id).addEventListener("input",()=>{$("status").dataset.copied="";draw();}));
+$("showphone").addEventListener("change",()=>{$("status").dataset.copied="";draw();});
 // Tabs: click or arrow keys.
 const tabs=[...document.querySelectorAll('[role="tab"]')];
 function pick(tab){
@@ -280,7 +295,8 @@ document.querySelectorAll(".watch img").forEach(im=>im.addEventListener("error",
 // On a phone, start on the phone steps.
 if(/iPhone|iPad|Android/i.test(navigator.userAgent)) pick($("t-phone"));
 else if(/Windows/i.test(navigator.userAgent)) pick($("t-win"));
-try{const s=JSON.parse(localStorage.getItem("bnjc-sig")||"null"); if(s){$("name").value=s.n||"";$("title").value=s.t||"";}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("bnjc-sig")||"null"); if(s){$("name").value=s.n||"";$("title").value=s.t||"";$("showphone").checked=!!s.sp;$("phone").value=s.p||"";}}catch(e){}
+if(!$("phone").value) $("phone").value=MAIN_PHONE;
 draw();
 </script>
 </body>
